@@ -29,6 +29,7 @@ class MalsCart
     /**
      * payment.hosted - tell Settings > Payments that payment is taken on Mals' own page, so no provider is chosen there.
      *
+     * @param array<string, mixed> $payload
      * @return array{label: string, settingsRoute: string}
      */
     public static function hostedPayment(array $payload): array

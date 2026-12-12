@@ -12,6 +12,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class MalsFrontendTest extends TestCase
 {
+    /** @return array<string, mixed> */
     private function manifest(): array
     {
         return \json_decode((string) \file_get_contents(__DIR__ . '/../service.json'), true);
