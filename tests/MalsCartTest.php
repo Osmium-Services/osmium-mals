@@ -102,6 +102,33 @@ final class MalsCartTest extends TestCase
         $this->assertTrue($data['hideZeroItems']);
     }
 
+    public function test_an_empty_cart_for_a_first_time_visitor_writes_nothing_to_the_session(): void
+    {
+        $session = [];
+
+        MalsCart::build($this->config(), $session, []);
+
+        $this->assertSame([], $session);
+    }
+
+    public function test_emptying_a_kept_cart_is_written_to_the_session(): void
+    {
+        $session = ['mals_cart' => ['items' => 2, 'total' => 10.0], 'qs' => 'r=1'];
+
+        MalsCart::build($this->config(), $session, []);
+
+        $this->assertSame(['items' => 0, 'total' => 0.0], $session['mals_cart']);
+    }
+
+    public function test_a_cart_from_the_cookies_is_kept_in_the_session(): void
+    {
+        $session = [];
+
+        MalsCart::build($this->config(), $session, ['liveqty' => '4', 'livetot' => '20']);
+
+        $this->assertSame(['items' => 4, 'total' => 20.0], $session['mals_cart']);
+    }
+
     public function test_mals_return_sets_the_count_from_the_stashed_query_string(): void
     {
         $session = ['qs' => 'qty=3.00&sub=141.67&shp=0.00&tot=424.01&unt=1.25&sd='];

@@ -90,8 +90,10 @@ class MalsCart
     {
         if (!self::isReady($config)) return null;
 
-        $summary = self::summary(self::consumeStash($session), $session['mals_cart'] ?? null, $cookies);
-        $session['mals_cart'] = $summary;
+        $kept = $session['mals_cart'] ?? null;
+        $summary = self::summary(self::consumeStash($session), $kept, $cookies);
+        $isEmptyAndNotKept = $kept === null && $summary === ['items' => 0, 'total' => 0.0];
+        if (!$isEmptyAndNotKept) $session['mals_cart'] = $summary; // Writing nothing keeps a first-time visitor cookieless
 
         return [
             'cartTotalItems' => $summary['items'],
