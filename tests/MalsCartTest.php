@@ -83,6 +83,7 @@ final class MalsCartTest extends TestCase
         $session = [];
 
         $data = MalsCart::build($this->config(['cartUserID' => 'a b']), $session, []);
+        $this->assertNotNull($data);
 
         $this->assertSame('https://ww9.aitsafe.com/cf/review.cfm?userid=a%20b', $data['checkoutLink']);
         $this->assertSame('a b', $data['cartID']);
@@ -94,6 +95,7 @@ final class MalsCartTest extends TestCase
         $session = [];
 
         $data = MalsCart::build($this->config(['hideZeroItems' => true]), $session, []);
+        $this->assertNotNull($data);
 
         $this->assertSame(0, $data['cartTotalItems']);
         $this->assertSame(0.0, $data['cartTotalExcTax']);
@@ -105,6 +107,7 @@ final class MalsCartTest extends TestCase
         $session = ['qs' => 'qty=3.00&sub=141.67&shp=0.00&tot=424.01&unt=1.25&sd='];
 
         $data = MalsCart::build($this->config(), $session, []);
+        $this->assertNotNull($data);
 
         $this->assertSame(3, $data['cartTotalItems']);
         $this->assertSame(424.01, $data['cartTotalExcTax']);
@@ -116,6 +119,7 @@ final class MalsCartTest extends TestCase
 
         MalsCart::build($this->config(), $session, []);
         $next = MalsCart::build($this->config(), $session, ['liveqty' => '9']);
+        $this->assertNotNull($next);
 
         $this->assertArrayNotHasKey('qs', $session);
         $this->assertSame(2, $next['cartTotalItems']);
@@ -126,6 +130,7 @@ final class MalsCartTest extends TestCase
         $session = ['qs' => 'utm_source=news'];
 
         $data = MalsCart::build($this->config(), $session, []);
+        $this->assertNotNull($data);
 
         $this->assertSame('utm_source=news', $session['qs']);
         $this->assertSame(0, $data['cartTotalItems']);
@@ -136,6 +141,7 @@ final class MalsCartTest extends TestCase
         $session = ['mals_cart' => ['items' => 4, 'total' => 50.0], 'qs' => 'r=1'];
 
         $data = MalsCart::build($this->config(), $session, ['liveqty' => '4']);
+        $this->assertNotNull($data);
 
         $this->assertSame(0, $data['cartTotalItems']);
         $this->assertSame(0.0, $data['cartTotalExcTax']);
@@ -147,6 +153,7 @@ final class MalsCartTest extends TestCase
         $session = [];
 
         $data = MalsCart::build($this->config(), $session, ['liveqty' => '5', 'livetot' => '99.5']);
+        $this->assertNotNull($data);
 
         $this->assertSame(5, $data['cartTotalItems']);
         $this->assertSame(99.5, $data['cartTotalExcTax']);
