@@ -14,9 +14,11 @@ namespace Osmium\Services\Mals\Models;
  */
 class MalsCart
 {
+    /** @var \stdClass|null */
     private static ?object $config = null;
     private static string $configPath = 'app/config/services/mals.json.php';
 
+    /** @return \stdClass */
     public static function get(): object
     {
         if (self::$config !== null) return self::$config;
@@ -44,6 +46,8 @@ class MalsCart
 
     /**
      * The settings from the saved file's text (a PHP guard line, then JSON); defaults for anything missing or unreadable.
+     *
+     * @return \stdClass
      */
     public static function fromContent(?string $content): object
     {
@@ -58,6 +62,7 @@ class MalsCart
         return (object) \array_merge($defaults, $saved);
     }
 
+    /** @param \stdClass|null $config */
     public static function isReady(?object $config = null): bool
     {
         $config ??= self::get();
@@ -76,6 +81,7 @@ class MalsCart
     }
 
     /**
+     * @param \stdClass $config
      * @param array<string, mixed> $session the stashed query string and the kept summary; updated in place
      * @param array<string, mixed> $cookies
      * @return array{cartTotalItems: int, cartTotalExcTax: float, cartID: string, checkoutLink: string, addItemLink: string, hideZeroItems: bool}|null

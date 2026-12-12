@@ -14,7 +14,10 @@ require_once __DIR__ . '/../models/MalsCart.php';
  */
 final class MalsCartTest extends TestCase
 {
-    /** @param array<string, mixed> $overrides */
+    /**
+     * @param array<string, mixed> $overrides
+     * @return \stdClass
+     */
     private function config(array $overrides = []): object
     {
         return (object) ($overrides + [
